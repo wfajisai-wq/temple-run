@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Temple Quest 3D - HD Endless Runner</title>
+    <title>Temple Quest 3D - Hardcore Endless Runner</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Primary Three.js CDN with automatic fallback -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
@@ -55,7 +55,7 @@
         }
         #speed-overlay {
             pointer-events: none;
-            background: radial-gradient(circle at center, rgba(0,0,0,0) 52%, rgba(251, 191, 36, 0.18) 100%);
+            background: radial-gradient(circle at center, rgba(0,0,0,0) 50%, rgba(239, 68, 68, 0.22) 100%);
             opacity: 0;
             transition: opacity 0.25s ease;
         }
@@ -124,7 +124,18 @@
                         </div>
                     </div>
 
-                    <div class="hidden md:flex glass-panel px-3.5 py-2 rounded-2xl items-center gap-2.5">
+                    <!-- Dynamic Difficulty Tier Badge -->
+                    <div id="tier-card" class="glass-panel px-3.5 py-2 rounded-2xl flex items-center gap-2.5 border-amber-400/40 transition-colors duration-300">
+                        <div id="tier-icon" class="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold text-sm">
+                            🔥
+                        </div>
+                        <div>
+                            <div class="text-[10px] uppercase tracking-wider text-amber-200/70 font-semibold">Tingkat</div>
+                            <div id="tier-display" class="text-sm sm:text-lg font-extrabold text-amber-300 leading-tight tracking-wide">SULIT</div>
+                        </div>
+                    </div>
+
+                    <div class="hidden lg:flex glass-panel px-3.5 py-2 rounded-2xl items-center gap-2.5">
                         <div>
                             <div class="text-[10px] uppercase tracking-wider text-amber-200/70 font-semibold">Rekor</div>
                             <div id="hud-highscore" class="text-lg font-extrabold text-amber-300 leading-tight">0</div>
@@ -180,17 +191,49 @@
         <!-- Start / Title Screen -->
         <div id="menu-start" class="fixed inset-0 z-30 flex items-center justify-center p-4 bg-black/45 backdrop-blur-[2px]">
             <div class="glass-panel max-w-lg w-full rounded-3xl p-6 sm:p-8 text-center">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold tracking-wider uppercase mb-3">
-                    3D Endless Runner HD
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-600/25 border border-red-400/50 text-red-200 text-xs font-bold tracking-wider uppercase mb-3">
+                    Nightmare &amp; Brutal Trap Edition
                 </div>
-                <h1 class="font-temple text-4xl sm:text-5xl font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-amber-400 to-amber-600 animate-float">
+                <h1 class="font-temple text-4xl sm:text-5xl font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-amber-400 to-red-500 animate-float">
                     TEMPLE QUEST 3D
                 </h1>
                 <p class="mt-3 text-sm sm:text-base text-amber-100/85 leading-relaxed">
-                    Lari melintasi reruntuhan kuil hutan kuno, lompati jebakan api dan jurang, meluncur di bawah balok, serta kumpulkan koin emas.
+                    Ujian kuil terkutuk tanpa ampun! Hadapi paku lantai muncul mendadak, batu api menggelinding, gergaji ganda, pendulum ganda, jembatan zig-zag sempit, dan kombo 3 lapis.
                 </p>
 
-                <div class="grid grid-cols-2 gap-3 my-6">
+                <!-- Selectable Brutal Difficulty Mode -->
+                <div class="mt-4">
+                    <div class="text-[11px] uppercase tracking-wider text-amber-200/75 font-bold mb-2">Pilih Tingkat Tantangan</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                        <button id="mode-easy" type="button"
+                            class="py-2 px-2 rounded-2xl font-extrabold text-xs border border-emerald-500/40 bg-black/40 text-emerald-300/80 hover:bg-emerald-950/40 transition-all">
+                            🌱 EASY
+                            <span class="block text-[10px] font-normal text-emerald-200/75 mt-0.5">Santai &amp; Aman</span>
+                        </button>
+                        <button id="mode-medium" type="button"
+                            class="py-2 px-2 rounded-2xl font-extrabold text-xs border border-sky-500/40 bg-black/40 text-sky-300/80 hover:bg-sky-950/40 transition-all">
+                            🛡️ MEDIUM
+                            <span class="block text-[10px] font-normal text-sky-200/75 mt-0.5">Seimbang</span>
+                        </button>
+                        <button id="mode-hardcore" type="button"
+                            class="py-2 px-2 rounded-2xl font-extrabold text-xs border-2 border-amber-400 bg-amber-500/25 text-amber-200 transition-all">
+                            🔥 HARDCORE
+                            <span class="block text-[10px] font-normal text-amber-100/75 mt-0.5">Cepat &amp; Padat</span>
+                        </button>
+                        <button id="mode-nightmare" type="button"
+                            class="py-2 px-2 rounded-2xl font-extrabold text-xs border border-red-500/40 bg-black/40 text-red-300/80 hover:bg-red-950/40 transition-all">
+                            👹 MUSTAHIL
+                            <span class="block text-[10px] font-normal text-red-200/75 mt-0.5">Ekstrem</span>
+                        </button>
+                        <button id="mode-apocalypse" type="button"
+                            class="col-span-2 sm:col-span-1 py-2 px-2 rounded-2xl font-extrabold text-xs border border-fuchsia-500/40 bg-black/40 text-fuchsia-300/80 hover:bg-fuchsia-950/40 transition-all">
+                            ☠️ KIAMAT
+                            <span class="block text-[10px] font-normal text-fuchsia-200/75 mt-0.5">Jebakan Brutal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 my-5">
                     <div class="bg-black/35 border border-amber-500/20 rounded-2xl p-3.5">
                         <div class="text-[11px] uppercase tracking-wider text-amber-200/70 font-semibold">Rekor Terbaik</div>
                         <div id="menu-highscore" class="text-2xl font-extrabold text-amber-300 mt-0.5">0</div>
@@ -435,20 +478,53 @@
                     noise.start(now);
                 }
 
-                playCoin() {
+                playSpikePop() {
                     if (!this.enabled || !this.ctx) return;
                     const now = this.ctx.currentTime;
                     const osc = this.ctx.createOscillator();
                     const gain = this.ctx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(987.77, now); // B5
-                    osc.frequency.setValueAtTime(1318.51, now + 0.065); // E6
-                    gain.gain.setValueAtTime(0.15, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(320, now);
+                    osc.frequency.exponentialRampToValueAtTime(1180, now + 0.08);
+                    gain.gain.setValueAtTime(0.16, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
                     osc.connect(gain);
                     gain.connect(this.ctx.destination);
                     osc.start(now);
-                    osc.stop(now + 0.22);
+                    osc.stop(now + 0.12);
+                }
+
+                playBoulderRumble() {
+                    if (!this.enabled || !this.ctx) return;
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(82, now);
+                    osc.frequency.exponentialRampToValueAtTime(44, now + 0.25);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.27);
+                }
+
+                playTierUp() {
+                    if (!this.enabled || !this.ctx) return;
+                    const now = this.ctx.currentTime;
+                    [440, 587.33, 783.99].forEach((freq, idx) => {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.055);
+                        gain.gain.setValueAtTime(0.14, now + idx * 0.055);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.055 + 0.2);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now + idx * 0.055);
+                        osc.stop(now + idx * 0.055 + 0.22);
+                    });
                 }
 
                 playFallChasm() {
@@ -501,6 +577,22 @@
                     osc.stop(now + 0.4);
                 }
 
+                playBladeSlice() {
+                    if (!this.enabled || !this.ctx) return;
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(1450, now);
+                    osc.frequency.exponentialRampToValueAtTime(190, now + 0.28);
+                    gain.gain.setValueAtTime(0.28, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.31);
+                }
+
                 playFireBurn() {
                     if (!this.enabled || !this.ctx) return;
                     const now = this.ctx.currentTime;
@@ -527,151 +619,390 @@
                     gain.connect(this.ctx.destination);
                     noise.start(now);
                 }
+
+                playDartJet() {
+                    if (!this.enabled || !this.ctx) return;
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(920, now);
+                    osc.frequency.exponentialRampToValueAtTime(240, now + 0.14);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.16);
+                }
             }
 
             const sfx = new SoundFX();
 
             // =========================================================================
-            // 2. PROCEDURAL HD TEXTURES (Stone + Moss + Bump & Wood)
+            // 2. PROCEDURAL CANVAS TEXTURE GENERATORS
             // =========================================================================
             function createStoneTexture() {
-                const canvas = document.createElement('canvas');
-                canvas.width = 512;
-                canvas.height = 512;
-                const ctx = canvas.getContext('2d');
+                const size = 512;
+                const colorCanvas = document.createElement('canvas');
+                colorCanvas.width = size;
+                colorCanvas.height = size;
+                const ctx = colorCanvas.getContext('2d');
 
                 const bumpCanvas = document.createElement('canvas');
-                bumpCanvas.width = 512;
-                bumpCanvas.height = 512;
+                bumpCanvas.width = size;
+                bumpCanvas.height = size;
                 const bCtx = bumpCanvas.getContext('2d');
 
-                ctx.fillStyle = '#524e44';
-                ctx.fillRect(0, 0, 512, 512);
-                bCtx.fillStyle = '#808080';
-                bCtx.fillRect(0, 0, 512, 512);
+                // Base temple stone mortar
+                ctx.fillStyle = '#3b372e';
+                ctx.fillRect(0, 0, size, size);
 
-                for (let i = 0; i < 6000; i++) {
-                    const x = Math.random() * 512;
-                    const y = Math.random() * 512;
-                    const sz = Math.random() * 4 + 1;
-                    const r = Math.random();
-                    if (r < 0.42) {
-                        ctx.fillStyle = 'rgba(26, 24, 20, 0.34)';
-                        bCtx.fillStyle = 'rgba(70, 70, 70, 0.35)';
-                    } else if (r < 0.8) {
-                        ctx.fillStyle = 'rgba(130, 122, 105, 0.25)';
-                        bCtx.fillStyle = 'rgba(195, 195, 195, 0.3)';
-                    } else {
-                        ctx.fillStyle = 'rgba(46, 86, 40, 0.35)';
-                        bCtx.fillStyle = 'rgba(140, 150, 130, 0.2)';
-                    }
-                    ctx.fillRect(x, y, sz, sz);
-                    bCtx.fillRect(x, y, sz, sz);
-                }
+                bCtx.fillStyle = '#252525';
+                bCtx.fillRect(0, 0, size, size);
 
                 const rows = 4;
-                const cols = 3;
-                const rowH = 512 / rows;
-                const colW = 512 / cols;
+                const cols = 4;
+                const blockW = size / cols;
+                const blockH = size / rows;
+                const mortar = 5;
 
+                // Draw staggered ancient stone tiles
                 for (let r = 0; r < rows; r++) {
-                    ctx.strokeStyle = '#22201b';
-                    ctx.lineWidth = 5;
-                    ctx.beginPath();
-                    ctx.moveTo(0, r * rowH);
-                    ctx.lineTo(512, r * rowH);
-                    ctx.stroke();
+                    const offsetX = (r % 2 === 1) ? blockW * 0.5 : 0;
+                    for (let c = -1; c <= cols; c++) {
+                        const x = c * blockW + offsetX + mortar * 0.5;
+                        const y = r * blockH + mortar * 0.5;
+                        const w = blockW - mortar;
+                        const h = blockH - mortar;
 
-                    bCtx.strokeStyle = '#222222';
-                    bCtx.lineWidth = 6;
-                    bCtx.beginPath();
-                    bCtx.moveTo(0, r * rowH);
-                    bCtx.lineTo(512, r * rowH);
-                    bCtx.stroke();
+                        const shade = 112 + Math.floor(Math.random() * 28);
+                        const warm = 104 + Math.floor(Math.random() * 24);
+                        const cool = 86 + Math.floor(Math.random() * 20);
+                        ctx.fillStyle = `rgb(${shade}, ${warm}, ${cool})`;
+                        ctx.fillRect(x, y, w, h);
 
-                    const offset = (r % 2) * (colW * 0.5);
-                    for (let c = 0; c <= cols; c++) {
-                        const x = (c * colW + offset) % 512;
-                        ctx.strokeStyle = '#22201b';
-                        ctx.lineWidth = 5;
-                        ctx.beginPath();
-                        ctx.moveTo(x, r * rowH);
-                        ctx.lineTo(x, (r + 1) * rowH);
-                        ctx.stroke();
+                        // Bevel highlights and inner shadows
+                        ctx.strokeStyle = 'rgba(235, 220, 185, 0.22)';
+                        ctx.lineWidth = 2;
+                        ctx.strokeRect(x + 1.5, y + 1.5, w - 3, h - 3);
 
-                        bCtx.strokeStyle = '#222222';
-                        bCtx.lineWidth = 6;
-                        bCtx.beginPath();
-                        bCtx.moveTo(x, r * rowH);
-                        bCtx.lineTo(x, (r + 1) * rowH);
-                        bCtx.stroke();
+                        // Bump height for block face
+                        bCtx.fillStyle = '#b8b8b8';
+                        bCtx.fillRect(x, y, w, h);
+                        bCtx.strokeStyle = '#e5e5e5';
+                        bCtx.lineWidth = 2;
+                        bCtx.strokeRect(x + 1.5, y + 1.5, w - 3, h - 3);
                     }
                 }
 
-                // Subtle gold temple inlays along borders
-                ctx.fillStyle = 'rgba(212, 160, 36, 0.45)';
-                ctx.fillRect(14, 0, 7, 512);
-                ctx.fillRect(491, 0, 7, 512);
+                // Surface weathering grain & moss flecks
+                for (let i = 0; i < 2400; i++) {
+                    const px = Math.random() * size;
+                    const py = Math.random() * size;
+                    const r = 1 + Math.random() * 2.2;
+                    const isDark = Math.random() < 0.55;
+                    ctx.fillStyle = isDark ? 'rgba(24, 22, 18, 0.22)' : 'rgba(220, 210, 185, 0.14)';
+                    ctx.fillRect(px, py, r, r);
 
-                const colorTex = new THREE.CanvasTexture(canvas);
+                    bCtx.fillStyle = isDark ? 'rgba(60, 60, 60, 0.28)' : 'rgba(235, 235, 235, 0.24)';
+                    bCtx.fillRect(px, py, r, r);
+                }
+
+                // Subtle ancient moss patches along edges
+                for (let m = 0; m < 18; m++) {
+                    const mx = Math.random() * size;
+                    const my = Math.random() * size;
+                    const mr = 8 + Math.random() * 18;
+                    const grad = ctx.createRadialGradient(mx, my, 1, mx, my, mr);
+                    grad.addColorStop(0, 'rgba(42, 78, 44, 0.36)');
+                    grad.addColorStop(1, 'rgba(42, 78, 44, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(mx, my, mr, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                const colorTex = new THREE.CanvasTexture(colorCanvas);
                 colorTex.wrapS = THREE.RepeatWrapping;
                 colorTex.wrapT = THREE.RepeatWrapping;
+                colorTex.repeat.set(2, 4);
+                colorTex.anisotropy = 4;
 
                 const bumpTex = new THREE.CanvasTexture(bumpCanvas);
                 bumpTex.wrapS = THREE.RepeatWrapping;
                 bumpTex.wrapT = THREE.RepeatWrapping;
+                bumpTex.repeat.set(2, 4);
 
                 return { colorTex, bumpTex };
             }
 
-            function createWoodTexture() {
+            function createCrackedStoneTexture() {
+                const size = 256;
                 const canvas = document.createElement('canvas');
-                canvas.width = 256;
-                canvas.height = 256;
+                canvas.width = size;
+                canvas.height = size;
                 const ctx = canvas.getContext('2d');
 
-                ctx.fillStyle = '#57351d';
-                ctx.fillRect(0, 0, 256, 256);
+                // Weathered stone slab base
+                ctx.fillStyle = '#6f6556';
+                ctx.fillRect(0, 0, size, size);
 
-                for (let i = 0; i < 450; i++) {
-                    const x = Math.random() * 256;
-                    const y = Math.random() * 256;
-                    const w = Math.random() * 45 + 10;
-                    const h = Math.random() * 3 + 1;
-                    ctx.fillStyle = Math.random() > 0.5 ? 'rgba(25, 14, 6, 0.45)' : 'rgba(125, 82, 48, 0.32)';
-                    ctx.fillRect(x, y, w, h);
+                // Danger border trim around unstable slab
+                ctx.strokeStyle = '#991b1b';
+                ctx.lineWidth = 10;
+                ctx.strokeRect(5, 5, size - 10, size - 10);
+
+                ctx.strokeStyle = '#d97706';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(12, 12, size - 24, size - 24);
+
+                // Grain speckles
+                for (let i = 0; i < 900; i++) {
+                    const x = Math.random() * size;
+                    const y = Math.random() * size;
+                    ctx.fillStyle = Math.random() > 0.5 ? 'rgba(20, 16, 12, 0.25)' : 'rgba(235, 220, 195, 0.14)';
+                    ctx.fillRect(x, y, 2, 2);
+                }
+
+                // Jagged glowing fracture lines radiating from center
+                const centerX = size * 0.5;
+                const centerY = size * 0.5;
+                const branchCount = 7;
+
+                for (let b = 0; b < branchCount; b++) {
+                    let cx = centerX;
+                    let cy = centerY;
+                    let angle = (b / branchCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
+
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy);
+
+                    const segments = 6;
+                    for (let s = 0; s < segments; s++) {
+                        const step = 16 + Math.random() * 14;
+                        angle += (Math.random() - 0.5) * 0.65;
+                        cx += Math.cos(angle) * step;
+                        cy += Math.sin(angle) * step;
+                        ctx.lineTo(cx, cy);
+                    }
+
+                    // Ember glow under the fracture
+                    ctx.strokeStyle = 'rgba(239, 68, 68, 0.55)';
+                    ctx.lineWidth = 6;
+                    ctx.stroke();
+
+                    // Deep dark crack core
+                    ctx.strokeStyle = '#181210';
+                    ctx.lineWidth = 2.6;
+                    ctx.stroke();
+                }
+
+                const tex = new THREE.CanvasTexture(canvas);
+                tex.wrapS = THREE.ClampToEdgeWrapping;
+                tex.wrapT = THREE.ClampToEdgeWrapping;
+                return tex;
+            }
+
+            function createWoodTexture() {
+                const size = 256;
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+
+                // Base rich ancient timber
+                ctx.fillStyle = '#5c381e';
+                ctx.fillRect(0, 0, size, size);
+
+                // Horizontal wood grain fibers
+                for (let y = 0; y < size; y += 2) {
+                    const wave = Math.sin(y * 0.08) * 14;
+                    const shade = 68 + Math.floor(Math.sin(y * 0.25) * 16 + Math.random() * 12);
+                    const green = Math.floor(shade * 0.6);
+                    const blue = Math.floor(shade * 0.32);
+                    ctx.fillStyle = `rgb(${shade}, ${green}, ${blue})`;
+                    ctx.fillRect(0, y, size, 2);
+
+                    ctx.strokeStyle = 'rgba(30, 16, 6, 0.26)';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.bezierCurveTo(size * 0.33, y + wave * 0.25, size * 0.66, y - wave * 0.25, size, y);
+                    ctx.stroke();
+                }
+
+                // Wood knots
+                for (let k = 0; k < 3; k++) {
+                    const kx = 40 + Math.random() * (size - 80);
+                    const ky = 30 + Math.random() * (size - 60);
+                    ctx.strokeStyle = 'rgba(28, 14, 5, 0.45)';
+                    ctx.lineWidth = 2;
+                    for (let ring = 1; ring <= 4; ring++) {
+                        ctx.beginPath();
+                        ctx.ellipse(kx, ky, ring * 6, ring * 2.6, 0.1, 0, Math.PI * 2);
+                        ctx.stroke();
+                    }
                 }
 
                 const tex = new THREE.CanvasTexture(canvas);
                 tex.wrapS = THREE.RepeatWrapping;
                 tex.wrapT = THREE.RepeatWrapping;
+                tex.repeat.set(2, 1);
                 return tex;
             }
 
             // =========================================================================
-            // 3. CONFIGURATION & GAME STATE
+            // 3. CONFIGURATION, 5-TIER DIFFICULTY PROGRESSION & GAME STATE
             // =========================================================================
             const CONFIG = {
                 LANE_WIDTH: 2.35,
                 SEGMENT_LENGTH: 16,
-                VISIBLE_SEGMENTS: 15,
-                BASE_SPEED: 21,
-                MAX_SPEED: 45,
-                SPEED_INCREMENT: 0.36,
-                GRAVITY: -52,
-                JUMP_VELOCITY: 18.4,
-                SLIDE_DURATION: 0.68,
+                VISIBLE_SEGMENTS: 16,
+                EASY_START_SPEED: 16,
+                MEDIUM_START_SPEED: 22,
+                BASE_SPEED: 33,
+                NIGHTMARE_START_SPEED: 46,
+                APOCALYPSE_START_SPEED: 38,
+                MAX_SPEED: 74,
+                SPEED_INCREMENT: 1.35,
+                GRAVITY: -64,
+                JUMP_VELOCITY: 20.6,
+                SLIDE_DURATION: 0.56,
                 FAIL_ANIM_DURATION: 1.25
             };
 
+            const MODE_SETTINGS = {
+                EASY: {
+                    startSpeed: CONFIG.EASY_START_SPEED,
+                    maxSpeed: 26,
+                    speedInc: 0.18,
+                    distanceOffset: 0,
+                    spawnScale: 0.28,
+                    maxTierIndex: 0
+                },
+                MEDIUM: {
+                    startSpeed: CONFIG.MEDIUM_START_SPEED,
+                    maxSpeed: 38,
+                    speedInc: 0.42,
+                    distanceOffset: 0,
+                    spawnScale: 0.52,
+                    maxTierIndex: 1
+                },
+                HARDCORE: {
+                    startSpeed: CONFIG.BASE_SPEED,
+                    maxSpeed: CONFIG.MAX_SPEED,
+                    speedInc: CONFIG.SPEED_INCREMENT,
+                    distanceOffset: 0,
+                    spawnScale: 1.0,
+                    maxTierIndex: 4
+                },
+                NIGHTMARE: {
+                    startSpeed: CONFIG.NIGHTMARE_START_SPEED,
+                    maxSpeed: CONFIG.MAX_SPEED,
+                    speedInc: CONFIG.SPEED_INCREMENT,
+                    distanceOffset: 320,
+                    spawnScale: 1.0,
+                    maxTierIndex: 4
+                },
+                APOCALYPSE: {
+                    startSpeed: CONFIG.APOCALYPSE_START_SPEED,
+                    maxSpeed: 52,
+                    speedInc: 0.65,
+                    distanceOffset: 750,
+                    spawnScale: 1.0,
+                    maxTierIndex: 4
+                }
+            };
+
+            const DIFFICULTY_TIERS = [
+                {
+                    id: 'SULIT',
+                    label: 'SULIT',
+                    minDistance: 0,
+                    icon: '🔥',
+                    textClass: 'text-amber-300',
+                    borderClass: 'border-amber-400/50',
+                    fogColor: 0x152217,
+                    fogDensity: 0.016,
+                    chasmRate: 0.28,
+                    doubleWaveRate: 0.58,
+                    tripleWaveRate: 0.12,
+                    quadWaveRate: 0.0,
+                    dualHazardRate: 0.25
+                },
+                {
+                    id: 'EKSTREM',
+                    label: 'EKSTREM',
+                    minDistance: 160,
+                    icon: '⚡',
+                    textClass: 'text-orange-400',
+                    borderClass: 'border-orange-500/60',
+                    fogColor: 0x1e1d14,
+                    fogDensity: 0.0185,
+                    chasmRate: 0.35,
+                    doubleWaveRate: 0.75,
+                    tripleWaveRate: 0.28,
+                    quadWaveRate: 0.04,
+                    dualHazardRate: 0.48
+                },
+                {
+                    id: 'NERAKA',
+                    label: 'NERAKA',
+                    minDistance: 360,
+                    icon: '💀',
+                    textClass: 'text-red-400',
+                    borderClass: 'border-red-500/70',
+                    fogColor: 0x261513,
+                    fogDensity: 0.021,
+                    chasmRate: 0.40,
+                    doubleWaveRate: 0.88,
+                    tripleWaveRate: 0.48,
+                    quadWaveRate: 0.12,
+                    dualHazardRate: 0.70
+                },
+                {
+                    id: 'MIMPI_BURUK',
+                    label: 'MIMPI BURUK',
+                    minDistance: 620,
+                    icon: '🩸',
+                    textClass: 'text-rose-400',
+                    borderClass: 'border-rose-500/80',
+                    fogColor: 0x2e1111,
+                    fogDensity: 0.024,
+                    chasmRate: 0.45,
+                    doubleWaveRate: 0.95,
+                    tripleWaveRate: 0.68,
+                    quadWaveRate: 0.22,
+                    dualHazardRate: 0.85
+                },
+                {
+                    id: 'MUSTAHIL',
+                    label: 'MUSTAHIL',
+                    minDistance: 900,
+                    icon: '👹',
+                    textClass: 'text-fuchsia-400',
+                    borderClass: 'border-fuchsia-500/85',
+                    fogColor: 0x320d16,
+                    fogDensity: 0.027,
+                    chasmRate: 0.50,
+                    doubleWaveRate: 1.0,
+                    tripleWaveRate: 0.85,
+                    quadWaveRate: 0.36,
+                    dualHazardRate: 0.96
+                }
+            ];
+
             const state = {
                 phase: 'START', // START | PLAYING | PAUSED | FAILING | GAMEOVER
+                selectedMode: 'HARDCORE', // EASY | MEDIUM | HARDCORE | NIGHTMARE | APOCALYPSE
                 score: 0,
                 coins: 0,
                 distance: 0,
                 highScore: parseInt(localStorage.getItem('templeQuest_highScore') || '0', 10) || 0,
                 totalCoins: parseInt(localStorage.getItem('templeQuest_totalCoins') || '0', 10) || 0,
                 speed: CONFIG.BASE_SPEED,
+                tierIndex: 0,
 
                 currentLane: 0, // -1, 0, 1
                 targetX: 0,
@@ -688,7 +1019,7 @@
                 tiltAngle: 0,
                 cameraShake: 0,
 
-                failType: null, // CHASM | LOW_TRIP | HIGH_IMPACT | FIRE_BURN
+                failType: null, // CHASM | LOW_TRIP | HIGH_IMPACT | FIRE_BURN | BLADE_SLICE
                 failTimer: 0,
                 failReason: ''
             };
@@ -697,13 +1028,41 @@
                 return a + (b - a) * t;
             }
 
+            function getModeConfig() {
+                return MODE_SETTINGS[state.selectedMode] || MODE_SETTINGS.HARDCORE;
+            }
+
+            function getCurrentTier() {
+                const modeCfg = getModeConfig();
+                const effectiveDist = state.distance + modeCfg.distanceOffset;
+                let idx = 0;
+                for (let i = DIFFICULTY_TIERS.length - 1; i >= 0; i--) {
+                    if (effectiveDist >= DIFFICULTY_TIERS[i].minDistance) {
+                        idx = i;
+                        break;
+                    }
+                }
+                idx = Math.min(idx, modeCfg.maxTierIndex ?? 4);
+                const baseTier = DIFFICULTY_TIERS[idx];
+                const scale = modeCfg.spawnScale;
+                const scaledTier = {
+                    ...baseTier,
+                    chasmRate: baseTier.chasmRate * scale,
+                    doubleWaveRate: baseTier.doubleWaveRate * scale,
+                    tripleWaveRate: baseTier.tripleWaveRate * scale,
+                    quadWaveRate: baseTier.quadWaveRate * scale,
+                    dualHazardRate: baseTier.dualHazardRate * scale
+                };
+                return { tier: scaledTier, index: idx };
+            }
+
             // =========================================================================
             // 4. THREE.JS SCENE, LIGHTING, FOG & SHARED MATERIALS
             // =========================================================================
             const canvas = document.getElementById('game-canvas');
             const scene = new THREE.Scene();
             scene.background = new THREE.Color(0x122116);
-            scene.fog = new THREE.FogExp2(0x122116, 0.0155);
+            scene.fog = new THREE.FogExp2(0x122116, 0.016);
 
             const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 175);
             camera.position.set(0, 5.1, 8.6);
@@ -741,6 +1100,7 @@
             scene.add(runnerLight);
 
             const stoneTex = createStoneTexture();
+            const crackedStoneTex = createCrackedStoneTexture();
             const woodTex = createWoodTexture();
 
             const mats = {
@@ -750,6 +1110,13 @@
                     bumpScale: 0.04,
                     roughness: 0.76,
                     metalness: 0.14
+                }),
+                crackedTile: new THREE.MeshStandardMaterial({
+                    map: crackedStoneTex,
+                    bumpMap: stoneTex.bumpTex,
+                    bumpScale: 0.06,
+                    roughness: 0.85,
+                    metalness: 0.12
                 }),
                 border: new THREE.MeshStandardMaterial({
                     map: stoneTex.colorTex,
@@ -766,6 +1133,25 @@
                     color: 0x99907d,
                     roughness: 0.7,
                     metalness: 0.15
+                }),
+                steelBlade: new THREE.MeshStandardMaterial({
+                    color: 0xd1d5db,
+                    emissive: 0x451a03,
+                    emissiveIntensity: 0.25,
+                    roughness: 0.22,
+                    metalness: 0.92
+                }),
+                darkIron: new THREE.MeshStandardMaterial({
+                    color: 0x262626,
+                    roughness: 0.45,
+                    metalness: 0.85
+                }),
+                bloodEdge: new THREE.MeshStandardMaterial({
+                    color: 0xdc2626,
+                    emissive: 0x7f1d1d,
+                    emissiveIntensity: 0.45,
+                    roughness: 0.3,
+                    metalness: 0.6
                 }),
                 goldTrim: new THREE.MeshStandardMaterial({
                     color: 0xd9a226,
@@ -1027,7 +1413,7 @@
             }
 
             // =========================================================================
-            // 7. OBSTACLES, COINS & TRACK SEGMENTS
+            // 7. OBSTACLES (CLASSIC + 5 HARDCORE TYPES), COINS & TRACK SEGMENTS
             // =========================================================================
             const segments = [];
 
@@ -1086,7 +1472,6 @@
                 const group = new THREE.Group();
                 group.position.set(laneX, 0, 0);
 
-                // Support posts on sides so player sees it's a low-hanging beam to slide under
                 for (const side of [-0.82, 0.82]) {
                     const post = new THREE.Mesh(new THREE.BoxGeometry(0.2, 2.35, 0.24), mats.pillar);
                     post.position.set(side, 1.175, 0);
@@ -1094,7 +1479,6 @@
                     group.add(post);
                 }
 
-                // Bottom edge of beam sits at y = 1.05 -> player standing (height ~1.85) hits it, sliding (height ~0.85) passes cleanly underneath!
                 const beam = new THREE.Mesh(new THREE.BoxGeometry(1.92, 0.65, 0.65), mats.wood);
                 beam.position.y = 1.375;
                 beam.castShadow = true;
@@ -1144,6 +1528,329 @@
                 };
             }
 
+            function createMovingSpikeRollerObstacle(speedMultiplier, isDual = false) {
+                const group = new THREE.Group();
+                group.position.set(0, 0, 0);
+
+                const trackWidth = CONFIG.LANE_WIDTH * 2.65;
+                const rail = new THREE.Mesh(new THREE.BoxGeometry(trackWidth, 0.08, 0.34), mats.darkIron);
+                rail.position.y = 0.04;
+                rail.receiveShadow = true;
+                group.add(rail);
+
+                function buildSawAssembly() {
+                    const rollerPivot = new THREE.Group();
+                    rollerPivot.position.y = 0.56;
+
+                    const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 1.38, 16), mats.pillar);
+                    drum.rotation.z = Math.PI / 2;
+                    drum.castShadow = true;
+                    rollerPivot.add(drum);
+
+                    for (const sx of [-0.52, 0, 0.52]) {
+                        const sawDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.06, 16), mats.steelBlade);
+                        sawDisc.rotation.z = Math.PI / 2;
+                        sawDisc.position.x = sx;
+                        sawDisc.castShadow = true;
+                        rollerPivot.add(sawDisc);
+
+                        for (let a = 0; a < 8; a++) {
+                            const angle = (a / 8) * Math.PI * 2;
+                            const spike = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.25, 6), mats.bloodEdge);
+                            spike.position.set(sx, Math.cos(angle) * 0.64, Math.sin(angle) * 0.64);
+                            spike.rotation.x = angle;
+                            rollerPivot.add(spike);
+                        }
+                    }
+                    return rollerPivot;
+                }
+
+                const rollerPivot = buildSawAssembly();
+                group.add(rollerPivot);
+
+                let secondRollerPivot = null;
+                if (isDual) {
+                    secondRollerPivot = buildSawAssembly();
+                    group.add(secondRollerPivot);
+                }
+
+                return {
+                    mesh: group,
+                    type: 'MOVING_ROLLER',
+                    isDual,
+                    rollerPivot,
+                    secondRollerPivot,
+                    laneX: 0,
+                    secondLaneX: 0,
+                    width: 1.48,
+                    minY: 0,
+                    maxY: 1.18,
+                    phase: Math.random() * Math.PI * 2,
+                    patrolFreq: 3.72 * speedMultiplier
+                };
+            }
+
+            function createSwingingPendulumObstacle(speedMultiplier, isDouble = false) {
+                const group = new THREE.Group();
+                group.position.set(0, 0, 0);
+
+                const pathWidth = CONFIG.LANE_WIDTH * 3 + 0.8;
+                for (const side of [-1, 1]) {
+                    const col = new THREE.Mesh(new THREE.BoxGeometry(0.48, 4.9, 0.55), mats.pillar);
+                    col.position.set(side * (pathWidth * 0.5 - 0.1), 2.45, 0);
+                    col.castShadow = true;
+                    group.add(col);
+                }
+                const lintel = new THREE.Mesh(new THREE.BoxGeometry(pathWidth + 0.4, 0.55, 0.68), mats.border);
+                lintel.position.y = 4.95;
+                lintel.castShadow = true;
+                group.add(lintel);
+
+                function buildPendulumArm(zOffset) {
+                    const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.8, 12), mats.goldTrim);
+                    axle.rotation.x = Math.PI / 2;
+                    axle.position.set(0, 4.75, zOffset);
+                    group.add(axle);
+
+                    const pivot = new THREE.Group();
+                    pivot.position.set(0, 4.75, zOffset);
+                    group.add(pivot);
+
+                    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 3.6, 10), mats.darkIron);
+                    rod.position.y = -1.8;
+                    rod.castShadow = true;
+                    pivot.add(rod);
+
+                    const bladeBody = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.85, 0.12), mats.steelBlade);
+                    bladeBody.position.y = -3.65;
+                    bladeBody.castShadow = true;
+                    pivot.add(bladeBody);
+
+                    const bladeEdge = new THREE.Mesh(new THREE.BoxGeometry(1.88, 0.18, 0.15), mats.bloodEdge);
+                    bladeEdge.position.y = -4.05;
+                    pivot.add(bladeEdge);
+
+                    const flameL = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.55, 8), mats.fireOuter);
+                    flameL.position.set(-0.75, -3.1, 0);
+                    pivot.add(flameL);
+
+                    const flameR = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.55, 8), mats.fireOuter);
+                    flameR.position.set(0.75, -3.1, 0);
+                    pivot.add(flameR);
+
+                    return pivot;
+                }
+
+                const pivot = buildPendulumArm(isDouble ? 0.55 : 0);
+                const secondPivot = isDouble ? buildPendulumArm(-0.55) : null;
+
+                return {
+                    mesh: group,
+                    type: 'PENDULUM_BLADE',
+                    isDouble,
+                    pivot,
+                    secondPivot,
+                    armLength: 3.7,
+                    pivotY: 4.75,
+                    laneX: 0,
+                    minY: 0.45,
+                    maxY: 1.75,
+                    secondLaneX: 0,
+                    secondMinY: 0.45,
+                    secondMaxY: 1.75,
+                    width: 1.55,
+                    phase: Math.random() * Math.PI * 2,
+                    swingFreq: 3.98 * speedMultiplier,
+                    maxAngle: 0.82
+                };
+            }
+
+            function createPopUpSpikeObstacle(laneIndex) {
+                const laneX = laneIndex * CONFIG.LANE_WIDTH;
+                const group = new THREE.Group();
+                group.position.set(laneX, 0, 0);
+
+                // Iron grate base embedded in floor
+                const grate = new THREE.Mesh(new THREE.BoxGeometry(1.82, 0.12, 1.55), mats.darkIron);
+                grate.position.y = 0.06;
+                grate.receiveShadow = true;
+                group.add(grate);
+
+                // Glowing crimson warning rim
+                const warnRim = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.05, 1.62), mats.bloodEdge);
+                warnRim.position.y = 0.03;
+                group.add(warnRim);
+
+                // Retractable spike cluster
+                const spikeCluster = new THREE.Group();
+                spikeCluster.position.y = -0.95;
+                group.add(spikeCluster);
+
+                for (let sx = -0.58; sx <= 0.58; sx += 0.58) {
+                    for (let sz = -0.42; sz <= 0.42; sz += 0.42) {
+                        const spike = new THREE.Mesh(new THREE.ConeGeometry(0.13, 1.15, 8), mats.steelBlade);
+                        spike.position.set(sx, 0.58, sz);
+                        spike.castShadow = true;
+                        spikeCluster.add(spike);
+
+                        const tip = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.35, 8), mats.bloodEdge);
+                        tip.position.set(sx, 1.02, sz);
+                        spikeCluster.add(tip);
+                    }
+                }
+
+                return {
+                    mesh: group,
+                    type: 'POPUP_SPIKES',
+                    spikeCluster,
+                    laneX,
+                    width: 1.68,
+                    minY: 0,
+                    maxY: 0.1,
+                    triggered: false,
+                    extended: false,
+                    popProgress: 0
+                };
+            }
+
+            function createChargingBoulderObstacle(laneIndex, speedMultiplier, customFactor = 1.0) {
+                const laneX = laneIndex * CONFIG.LANE_WIDTH;
+                const group = new THREE.Group();
+                group.position.set(laneX, 0, 0);
+
+                const boulderMesh = new THREE.Group();
+                boulderMesh.position.y = 0.85;
+                group.add(boulderMesh);
+
+                const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.84, 1), mats.pillar);
+                rock.castShadow = true;
+                boulderMesh.add(rock);
+
+                const band1 = new THREE.Mesh(new THREE.TorusGeometry(0.83, 0.07, 8, 18), mats.bloodEdge);
+                boulderMesh.add(band1);
+
+                const band2 = new THREE.Mesh(new THREE.TorusGeometry(0.83, 0.07, 8, 18), mats.goldTrim);
+                band2.rotation.y = Math.PI / 2;
+                boulderMesh.add(band2);
+
+                const flameAura = new THREE.Mesh(new THREE.ConeGeometry(0.65, 1.35, 10), mats.fireOuter);
+                flameAura.position.y = 0.65;
+                boulderMesh.add(flameAura);
+
+                return {
+                    mesh: group,
+                    type: 'CHARGING_BOULDER',
+                    boulderMesh,
+                    flameAura,
+                    laneX,
+                    width: 1.56,
+                    minY: 0,
+                    maxY: 1.65,
+                    localZ: 0,
+                    chargeSpeed: 18.5 * speedMultiplier * customFactor,
+                    rumbled: false
+                };
+            }
+
+            // NEW 6: Temple Fire Jet / Laser Dart Wall across lanes at jump or slide elevation
+            function createDartFireJetObstacle(isHighSlideMode, speedMultiplier) {
+                const group = new THREE.Group();
+                group.position.set(0, 0, 0);
+
+                const pathWidth = CONFIG.LANE_WIDTH * 3 + 0.8;
+                const emitterY = isHighSlideMode ? 1.32 : 0.45;
+
+                // Stone totem emitters on left & right curbs
+                for (const side of [-1, 1]) {
+                    const emitter = new THREE.Mesh(new THREE.BoxGeometry(0.55, 2.2, 0.65), mats.pillar);
+                    emitter.position.set(side * (pathWidth * 0.5 + 0.1), 1.1, 0);
+                    emitter.castShadow = true;
+                    group.add(emitter);
+
+                    const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 0.35, 10), mats.bloodEdge);
+                    nozzle.rotation.z = Math.PI / 2;
+                    nozzle.position.set(side * (pathWidth * 0.5 - 0.18), emitterY, 0);
+                    group.add(nozzle);
+                }
+
+                // Horizontal blazing fire jet & flying energy darts spanning all 3 lanes
+                const jetBeam = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.16, 0.16, pathWidth, 12),
+                    mats.fireOuter
+                );
+                jetBeam.rotation.z = Math.PI / 2;
+                jetBeam.position.y = emitterY;
+                group.add(jetBeam);
+
+                const jetCore = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.07, 0.07, pathWidth, 8),
+                    mats.fireCore
+                );
+                jetCore.rotation.z = Math.PI / 2;
+                jetCore.position.y = emitterY;
+                group.add(jetCore);
+
+                const darts = [];
+                for (let d = -1; d <= 1; d++) {
+                    const dart = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.65, 8), mats.steelBlade);
+                    dart.rotation.z = -Math.PI / 2;
+                    dart.position.set(d * CONFIG.LANE_WIDTH, emitterY, 0);
+                    group.add(dart);
+                    darts.push(dart);
+                }
+
+                return {
+                    mesh: group,
+                    type: 'DART_FIRE_JET',
+                    isHighSlideMode,
+                    jetBeam,
+                    jetCore,
+                    darts,
+                    laneX: 0,
+                    width: pathWidth,
+                    minY: isHighSlideMode ? 1.02 : 0.0,
+                    maxY: isHighSlideMode ? 1.68 : 0.86,
+                    dartSpeed: 14 * speedMultiplier,
+                    halfSpan: pathWidth * 0.48,
+                    soundPlayed: false
+                };
+            }
+
+            function createCollapsingTileTrap(laneIndex, isBridgeTile = false) {
+                const laneX = laneIndex * CONFIG.LANE_WIDTH;
+                const group = new THREE.Group();
+                group.position.set(laneX, 0, 0);
+
+                if (!isBridgeTile) {
+                    const pitFrame = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.1, 3.1), mats.darkIron);
+                    pitFrame.position.y = -0.04;
+                    group.add(pitFrame);
+                }
+
+                const slabW = isBridgeTile ? CONFIG.LANE_WIDTH * 0.92 : 2.02;
+                const slabL = isBridgeTile ? 3.8 : 2.95;
+                const slab = new THREE.Mesh(new THREE.BoxGeometry(slabW, 0.38, slabL), mats.crackedTile);
+                slab.position.y = -0.16;
+                slab.castShadow = true;
+                slab.receiveShadow = true;
+                group.add(slab);
+
+                return {
+                    mesh: group,
+                    slab,
+                    laneIndex,
+                    laneX,
+                    width: slabW * 0.94,
+                    length: slabL * 0.96,
+                    isBridgeTile,
+                    triggered: false,
+                    collapsed: false,
+                    shakeTimer: 0,
+                    dropY: 0,
+                    fallVelocity: 0
+                };
+            }
+
             function createTorchPost(x, y, z) {
                 const group = new THREE.Group();
                 group.position.set(x, y, z);
@@ -1168,13 +1875,27 @@
                 return { group, flame };
             }
 
+            // =========================================================================
+            // 8. HIGH-DENSITY BRUTAL SEGMENT & TRIPLE-WAVE GENERATOR
+            // =========================================================================
             function spawnSegment(zPos, isSafeZone = false) {
                 const segGroup = new THREE.Group();
                 segGroup.position.z = zPos;
 
+                const { tier } = getCurrentTier();
+                const modeCfg = getModeConfig();
+                const isCasualMode = state.selectedMode === 'EASY' || state.selectedMode === 'MEDIUM';
+                const speedMult = 1 + (state.speed - CONFIG.BASE_SPEED) / (CONFIG.MAX_SPEED - CONFIG.BASE_SPEED) * 0.55;
                 const pathWidth = CONFIG.LANE_WIDTH * 3 + 0.8;
-                const prevHasGap = segments.length > 0 && segments[segments.length - 1].hasGap;
-                const hasGap = !isSafeZone && !prevHasGap && Math.random() < 0.15;
+
+                const prevSeg = segments.length > 0 ? segments[segments.length - 1] : null;
+                const prevHasGap = prevSeg && prevSeg.hasGap;
+
+                const hasGap = !isSafeZone && !prevHasGap && Math.random() < tier.chasmRate;
+                const isPartialBridge = hasGap && (isCasualMode ? Math.random() < 0.35 : Math.random() < 0.72);
+                const candidateLanes = [-1, 0, 1];
+                const bridgeLane = candidateLanes[Math.floor(Math.random() * candidateLanes.length)];
+                const isCrumblingBridge = isPartialBridge && !isCasualMode && Math.random() < 0.55;
 
                 if (!hasGap) {
                     const floor = new THREE.Mesh(
@@ -1203,7 +1924,9 @@
                     rightCurb.receiveShadow = true;
                     segGroup.add(rightCurb);
                 } else {
-                    const ledgeLen = 4.7;
+                    const ledgeLen = 4.2;
+                    const gapSpan = CONFIG.SEGMENT_LENGTH - ledgeLen * 2;
+
                     const frontLedge = new THREE.Mesh(
                         new THREE.BoxGeometry(pathWidth, 1.6, ledgeLen),
                         mats.path
@@ -1219,12 +1942,30 @@
                     backLedge.position.set(0, -0.8, -(CONFIG.SEGMENT_LENGTH - ledgeLen) / 2);
                     backLedge.receiveShadow = true;
                     segGroup.add(backLedge);
+
+                    if (isPartialBridge && !isCrumblingBridge) {
+                        const bridge = new THREE.Mesh(
+                            new THREE.BoxGeometry(CONFIG.LANE_WIDTH * 0.9, 1.4, gapSpan + 0.4),
+                            mats.path
+                        );
+                        bridge.position.set(bridgeLane * CONFIG.LANE_WIDTH, -0.75, 0);
+                        bridge.receiveShadow = true;
+                        segGroup.add(bridge);
+
+                        const bridgeTrim = new THREE.Mesh(
+                            new THREE.BoxGeometry(CONFIG.LANE_WIDTH * 0.96, 0.12, gapSpan + 0.4),
+                            mats.bloodEdge
+                        );
+                        bridgeTrim.position.set(bridgeLane * CONFIG.LANE_WIDTH, -0.02, 0);
+                        segGroup.add(bridgeTrim);
+                    }
                 }
 
+                // Environment Ruins & Torches
                 const torches = [];
                 for (const side of [-1, 1]) {
-                    if (Math.random() < 0.72) {
-                        const pHeight = 4.0 + Math.random() * 4.8;
+                    if (Math.random() < 0.75) {
+                        const pHeight = 4.0 + Math.random() * 5.2;
                         const ruinPillar = new THREE.Mesh(
                             new THREE.BoxGeometry(1.2, pHeight, 1.2),
                             mats.pillar
@@ -1238,7 +1979,7 @@
                         segGroup.add(ruinPillar);
                     }
 
-                    if (Math.abs(Math.round(zPos / CONFIG.SEGMENT_LENGTH)) % 2 === 0 && side === -1) {
+                    if (Math.abs(Math.round(zPos / CONFIG.SEGMENT_LENGTH)) % 2 === 0) {
                         const torch = createTorchPost(side * (pathWidth / 2 + 1.1), 0, 0);
                         segGroup.add(torch.group);
                         torches.push(torch);
@@ -1258,46 +1999,237 @@
                 }
 
                 const obstacles = [];
+                const tileTraps = [];
                 const coins = [];
 
                 if (!isSafeZone) {
                     if (hasGap) {
-                        // Arc of coins across the chasm jump
-                        const jumpLane = [-1, 0, 1][Math.floor(Math.random() * 3)];
-                        for (let c = -1; c <= 1; c++) {
-                            const arcY = 1.65 - Math.abs(c) * 0.35;
-                            const coin = createCoinMesh(jumpLane * CONFIG.LANE_WIDTH, arcY, c * 1.9);
-                            segGroup.add(coin.mesh);
-                            coins.push(coin);
+                        if (isPartialBridge) {
+                            if (isCrumblingBridge) {
+                                // 2 consecutive cracked bridge tiles spanning the chasm that collapse behind/under the runner!
+                                for (const bZ of [1.85, -1.85]) {
+                                    const bTile = createCollapsingTileTrap(bridgeLane, true);
+                                    bTile.mesh.position.z = bZ;
+                                    segGroup.add(bTile.mesh);
+                                    tileTraps.push(bTile);
+                                }
+                                for (let c = -1; c <= 1; c++) {
+                                    const coin = createCoinMesh(bridgeLane * CONFIG.LANE_WIDTH, 1.75 - Math.abs(c) * 0.25, c * 1.8);
+                                    segGroup.add(coin.mesh);
+                                    coins.push(coin);
+                                }
+                            } else {
+                                const bridgeChallenge = Math.random();
+                                if (bridgeChallenge < 0.30) {
+                                    const fire = createFireTrapObstacle(bridgeLane);
+                                    fire.mesh.position.z = 0;
+                                    segGroup.add(fire.mesh);
+                                    obstacles.push(fire);
+
+                                    for (let c = -1; c <= 1; c++) {
+                                        const coin = createCoinMesh(bridgeLane * CONFIG.LANE_WIDTH, 1.9 - Math.abs(c) * 0.3, c * 1.7);
+                                        segGroup.add(coin.mesh);
+                                        coins.push(coin);
+                                    }
+                                } else if (bridgeChallenge < 0.60) {
+                                    const beam = createOverheadBeamObstacle(bridgeLane);
+                                    beam.mesh.position.z = 0;
+                                    segGroup.add(beam.mesh);
+                                    obstacles.push(beam);
+
+                                    for (let c = -1; c <= 1; c++) {
+                                        const coin = createCoinMesh(bridgeLane * CONFIG.LANE_WIDTH, 0.55, c * 1.7);
+                                        segGroup.add(coin.mesh);
+                                        coins.push(coin);
+                                    }
+                                } else if (bridgeChallenge < 0.85) {
+                                    const popSpikes = createPopUpSpikeObstacle(bridgeLane);
+                                    popSpikes.mesh.position.z = 0;
+                                    segGroup.add(popSpikes.mesh);
+                                    obstacles.push(popSpikes);
+
+                                    for (let c = -1; c <= 1; c++) {
+                                        const coin = createCoinMesh(bridgeLane * CONFIG.LANE_WIDTH, 1.85 - Math.abs(c) * 0.3, c * 1.7);
+                                        segGroup.add(coin.mesh);
+                                        coins.push(coin);
+                                    }
+                                } else {
+                                    for (let c = -1; c <= 1; c++) {
+                                        const coin = createCoinMesh(bridgeLane * CONFIG.LANE_WIDTH, 1.05, c * 2.0);
+                                        segGroup.add(coin.mesh);
+                                        coins.push(coin);
+                                    }
+                                }
+                            }
+                        } else {
+                            const jumpLane = [-1, 0, 1][Math.floor(Math.random() * 3)];
+                            for (let c = -1; c <= 1; c++) {
+                                const arcY = 1.85 - Math.abs(c) * 0.35;
+                                const coin = createCoinMesh(jumpLane * CONFIG.LANE_WIDTH, arcY, c * 1.9);
+                                segGroup.add(coin.mesh);
+                                coins.push(coin);
+                            }
                         }
                     } else {
-                        // Place 1 or 2 obstacles on distinct lanes (always leaving at least 1 clear lane)
-                        const lanes = [-1, 0, 1].sort(() => Math.random() - 0.5);
-                        const obsCount = Math.random() < 0.52 ? 1 : 2;
-
-                        for (let i = 0; i < obsCount; i++) {
-                            const laneIdx = lanes[i];
-                            const roll = Math.random();
-                            let obs;
-                            if (roll < 0.36) {
-                                obs = createFireTrapObstacle(laneIdx);
-                            } else if (roll < 0.7) {
-                                obs = createOverheadBeamObstacle(laneIdx);
-                            } else {
-                                obs = createStoneBlockerObstacle(laneIdx);
-                            }
-                            obs.mesh.position.z = (i - 0.5) * 3.2;
-                            segGroup.add(obs.mesh);
-                            obstacles.push(obs);
+                        const waveRoll = Math.random();
+                        let waveOffsets;
+                        if (waveRoll < tier.quadWaveRate) {
+                            waveOffsets = [5.7, 1.9, -1.9, -5.7];
+                        } else if (waveRoll < tier.tripleWaveRate) {
+                            waveOffsets = [5.1, 0, -5.1];
+                        } else if (waveRoll < tier.doubleWaveRate) {
+                            waveOffsets = [3.8, -3.8];
+                        } else {
+                            waveOffsets = [0];
                         }
 
-                        // Spawn coins in a clear lane
-                        const coinLane = lanes[obsCount];
-                        const coinY = Math.random() < 0.3 ? 1.85 : 1.05;
-                        for (let c = -1; c <= 1; c++) {
-                            const coin = createCoinMesh(coinLane * CONFIG.LANE_WIDTH, coinY, c * 2.2 - 2.5);
-                            segGroup.add(coin.mesh);
-                            coins.push(coin);
+                        for (let wIdx = 0; wIdx < waveOffsets.length; wIdx++) {
+                            const waveZ = waveOffsets[wIdx];
+                            const patternRoll = Math.random();
+                            const useDual = !isCasualMode && Math.random() < tier.dualHazardRate;
+
+                            if (patternRoll < 0.16) {
+                                const roller = createMovingSpikeRollerObstacle(speedMult, useDual);
+                                roller.mesh.position.z = waveZ;
+                                segGroup.add(roller.mesh);
+                                obstacles.push(roller);
+
+                                if (wIdx === 0) {
+                                    const cLane = [-1, 0, 1][Math.floor(Math.random() * 3)];
+                                    const coin = createCoinMesh(cLane * CONFIG.LANE_WIDTH, 1.95, waveZ);
+                                    segGroup.add(coin.mesh);
+                                    coins.push(coin);
+                                }
+                            } else if (patternRoll < 0.32) {
+                                const pendulum = createSwingingPendulumObstacle(speedMult, useDual);
+                                pendulum.mesh.position.z = waveZ;
+                                segGroup.add(pendulum.mesh);
+                                obstacles.push(pendulum);
+
+                                if (wIdx === 0) {
+                                    const cLane = [-1, 0, 1][Math.floor(Math.random() * 3)];
+                                    const coin = createCoinMesh(cLane * CONFIG.LANE_WIDTH, 0.55, waveZ);
+                                    segGroup.add(coin.mesh);
+                                    coins.push(coin);
+                                }
+                            } else if (patternRoll < 0.48) {
+                                // Layered Charging Flame Boulders with staggered speeds + obstacle in escape lane
+                                const lanes = [-1, 0, 1].sort(() => Math.random() - 0.5);
+                                const boulderCount = useDual ? 2 : 1;
+                                for (let b = 0; b < boulderCount; b++) {
+                                    const speedVariance = b === 0 ? 1.0 : 1.32;
+                                    const boulder = createChargingBoulderObstacle(lanes[b], speedMult, speedVariance);
+                                    boulder.mesh.position.z = waveZ - 3.2 - b * 1.4;
+                                    segGroup.add(boulder.mesh);
+                                    obstacles.push(boulder);
+                                }
+                                const escapeLane = lanes[boulderCount];
+                                if (!isCasualMode && Math.random() < 0.80) {
+                                    const subObs = Math.random() < 0.5
+                                        ? createFireTrapObstacle(escapeLane)
+                                        : createOverheadBeamObstacle(escapeLane);
+                                    subObs.mesh.position.z = waveZ;
+                                    segGroup.add(subObs.mesh);
+                                    obstacles.push(subObs);
+                                }
+                                if (wIdx === 0) {
+                                    const coin = createCoinMesh(escapeLane * CONFIG.LANE_WIDTH, 1.5, waveZ);
+                                    segGroup.add(coin.mesh);
+                                    coins.push(coin);
+                                }
+                            } else if (patternRoll < 0.64) {
+                                // Sudden Pop-Up Floor Spikes in 2 lanes + overhead beam/fire in 3rd lane
+                                const lanes = [-1, 0, 1].sort(() => Math.random() - 0.5);
+                                const spikeLanes = isCasualMode ? 1 : 2;
+                                for (let s = 0; s < spikeLanes; s++) {
+                                    const popSpike = createPopUpSpikeObstacle(lanes[s]);
+                                    popSpike.mesh.position.z = waveZ;
+                                    segGroup.add(popSpike.mesh);
+                                    obstacles.push(popSpike);
+                                }
+                                const thirdLane = lanes[spikeLanes];
+                                if (!isCasualMode && Math.random() < 0.82) {
+                                    const beam = createOverheadBeamObstacle(thirdLane);
+                                    beam.mesh.position.z = waveZ;
+                                    segGroup.add(beam.mesh);
+                                    obstacles.push(beam);
+                                }
+                                if (wIdx === 0) {
+                                    const coin = createCoinMesh(thirdLane * CONFIG.LANE_WIDTH, 0.65, waveZ);
+                                    segGroup.add(coin.mesh);
+                                    coins.push(coin);
+                                }
+                            } else if (patternRoll < 0.78) {
+                                // Horizontal Fire Jet / Laser Dart Wall across all 3 lanes (Jump or Slide)
+                                const isHighSlide = Math.random() < 0.5;
+                                const dartJet = createDartFireJetObstacle(isHighSlide, speedMult);
+                                dartJet.mesh.position.z = waveZ;
+                                segGroup.add(dartJet.mesh);
+                                obstacles.push(dartJet);
+
+                                if (wIdx === 0) {
+                                    const cLane = [-1, 0, 1][Math.floor(Math.random() * 3)];
+                                    const coin = createCoinMesh(cLane * CONFIG.LANE_WIDTH, isHighSlide ? 0.55 : 1.9, waveZ);
+                                    segGroup.add(coin.mesh);
+                                    coins.push(coin);
+                                }
+                            } else if (patternRoll < 0.89) {
+                                const lanes = [-1, 0, 1].sort(() => Math.random() - 0.5);
+                                const tileCount = isCasualMode ? 1 : 2;
+                                for (let k = 0; k < tileCount; k++) {
+                                    const tile = createCollapsingTileTrap(lanes[k], false);
+                                    tile.mesh.position.z = waveZ;
+                                    segGroup.add(tile.mesh);
+                                    tileTraps.push(tile);
+                                }
+                                const thirdLane = lanes[tileCount];
+                                if (!isCasualMode && Math.random() < 0.82) {
+                                    const subObs = Math.random() < 0.5
+                                        ? createFireTrapObstacle(thirdLane)
+                                        : createPopUpSpikeObstacle(thirdLane);
+                                    subObs.mesh.position.z = waveZ;
+                                    segGroup.add(subObs.mesh);
+                                    obstacles.push(subObs);
+                                }
+                                if (wIdx === 0) {
+                                    const coin = createCoinMesh(thirdLane * CONFIG.LANE_WIDTH, 1.55, waveZ);
+                                    segGroup.add(coin.mesh);
+                                    coins.push(coin);
+                                }
+                            } else {
+                                const lanes = [-1, 0, 1].sort(() => Math.random() - 0.5);
+                                const b1 = createStoneBlockerObstacle(lanes[0]);
+                                b1.mesh.position.z = waveZ;
+                                segGroup.add(b1.mesh);
+                                obstacles.push(b1);
+
+                                if (!isCasualMode) {
+                                    const b2 = createStoneBlockerObstacle(lanes[1]);
+                                    b2.mesh.position.z = waveZ;
+                                    segGroup.add(b2.mesh);
+                                    obstacles.push(b2);
+                                }
+
+                                const actionLane = lanes[isCasualMode ? 1 : 2];
+                                const gateChoice = Math.random();
+                                let gateObs;
+                                let coinY = 1.85;
+                                if (gateChoice < 0.36) {
+                                    gateObs = createFireTrapObstacle(actionLane);
+                                } else if (gateChoice < 0.72) {
+                                    gateObs = createOverheadBeamObstacle(actionLane);
+                                    coinY = 0.65;
+                                } else {
+                                    gateObs = createPopUpSpikeObstacle(actionLane);
+                                }
+                                gateObs.mesh.position.z = waveZ;
+                                segGroup.add(gateObs.mesh);
+                                obstacles.push(gateObs);
+
+                                const coin = createCoinMesh(actionLane * CONFIG.LANE_WIDTH, coinY, waveZ);
+                                segGroup.add(coin.mesh);
+                                coins.push(coin);
+                            }
                         }
                     }
                 }
@@ -1307,7 +2239,11 @@
                     mesh: segGroup,
                     z: zPos,
                     hasGap,
+                    isPartialBridge,
+                    isCrumblingBridge,
+                    bridgeLane,
                     obstacles,
+                    tileTraps,
                     coins,
                     torches
                 });
@@ -1321,12 +2257,12 @@
 
                 for (let i = 0; i < CONFIG.VISIBLE_SEGMENTS; i++) {
                     const zPos = 8 - i * CONFIG.SEGMENT_LENGTH;
-                    spawnSegment(zPos, i < 3);
+                    spawnSegment(zPos, i < 2);
                 }
             }
 
             // =========================================================================
-            // 8. PLAYER CONTROLS (Keyboard, Swipe & On-Screen Buttons)
+            // 9. PLAYER CONTROLS (Keyboard, Swipe & On-Screen Buttons)
             // =========================================================================
             function switchLane(delta) {
                 if (state.phase !== 'PLAYING') return;
@@ -1357,7 +2293,7 @@
                     state.isSliding = true;
                     state.slideTimer = CONFIG.SLIDE_DURATION;
                     if (!state.isGrounded) {
-                        state.velocityY = -34;
+                        state.velocityY = -36;
                     }
                     sfx.playSlide();
                     spawnParticles(state.playerX, 0.15, state.playerZ, 0xb8a98c, 8, 0.55, 1.1);
@@ -1402,7 +2338,6 @@
                 }
             }, { passive: false });
 
-            // Touch swipe gestures on canvas
             let touchStartX = 0;
             let touchStartY = 0;
 
@@ -1434,18 +2369,17 @@
                 }
             }, { passive: true });
 
-            // On-screen control buttons
             document.getElementById('ctrl-left').addEventListener('click', () => switchLane(-1));
             document.getElementById('ctrl-right').addEventListener('click', () => switchLane(1));
             document.getElementById('ctrl-jump').addEventListener('click', () => triggerJump());
             document.getElementById('ctrl-slide').addEventListener('click', () => triggerSlide());
 
             // =========================================================================
-            // 9. PLAYER LOCOMOTION & DISTINCT FAILURE ANIMATIONS
+            // 10. PLAYER LOCOMOTION & DISTINCT FAILURE ANIMATIONS
             // =========================================================================
             function updatePlayerAnimation(dt) {
                 const prevX = state.playerX;
-                state.playerX = lerp(state.playerX, state.targetX, 1 - Math.exp(-15 * dt));
+                state.playerX = lerp(state.playerX, state.targetX, 1 - Math.exp(-16 * dt));
                 const vx = (state.playerX - prevX) / Math.max(dt, 0.001);
 
                 player.root.position.set(state.playerX, state.playerY, state.playerZ);
@@ -1456,7 +2390,6 @@
                 player.torso.rotation.z = state.tiltAngle * 0.6;
                 player.scarfTail.rotation.x = 0.32 + Math.sin(state.runCycle * 1.4) * 0.18;
 
-                // Vertical jump & gravity
                 if (!state.isGrounded) {
                     state.velocityY += CONFIG.GRAVITY * dt;
                     state.playerY += state.velocityY * dt;
@@ -1468,7 +2401,6 @@
                     }
                 }
 
-                // Slide timer
                 if (state.isSliding) {
                     state.slideTimer -= dt;
                     if (state.slideTimer <= 0) {
@@ -1477,7 +2409,6 @@
                     }
                 }
 
-                // Ground shadow scaling with height
                 player.groundShadow.position.set(state.playerX, 0.03, state.playerZ);
                 const shadowScale = Math.max(0.45, 1 - state.playerY * 0.08);
                 player.groundShadow.scale.setScalar(shadowScale);
@@ -1517,7 +2448,7 @@
                     player.rightArm.root.rotation.x = lerp(player.rightArm.root.rotation.x, rising ? -1.45 : -0.85, animBlend);
                     player.rightArm.root.rotation.z = lerp(player.rightArm.root.rotation.z, 0.55, animBlend);
                 } else {
-                    const strideFreq = (state.speed / CONFIG.BASE_SPEED) * 13.5;
+                    const strideFreq = (state.speed / CONFIG.BASE_SPEED) * 14.2;
                     state.runCycle += strideFreq * dt;
 
                     state.stepSoundTimer += strideFreq * dt;
@@ -1585,6 +2516,18 @@
                     player.headGroup.rotation.x = lerp(0.2, 0.55, easeFall);
                     player.leftArm.root.rotation.x = lerp(-0.5, -1.85, easeFall);
                     player.rightArm.root.rotation.x = lerp(-0.5, -1.75, easeFall);
+                } else if (state.failType === 'BLADE_SLICE') {
+                    state.velocityY += CONFIG.GRAVITY * 0.75 * dt;
+                    state.playerY = Math.max(0.25, state.playerY + state.velocityY * dt);
+                    state.playerZ += state.velocityZ * dt;
+                    state.velocityZ *= Math.exp(-4.2 * dt);
+
+                    player.root.position.set(state.playerX, state.playerY, state.playerZ);
+                    player.hips.rotation.y += 9.5 * dt;
+                    player.hips.rotation.z = lerp(player.hips.rotation.z, 1.38, blend);
+                    player.hips.position.y = lerp(1.05, 0.35, Math.min(1, t * 2.2));
+                    player.leftArm.root.rotation.z = -1.2;
+                    player.rightArm.root.rotation.z = 1.2;
                 } else if (state.failType === 'HIGH_IMPACT') {
                     const collapseP = Math.min(1, Math.max(0, (t - 0.15) / 0.55));
                     state.playerZ += state.velocityZ * dt;
@@ -1597,7 +2540,6 @@
                     player.leftArm.root.rotation.x = lerp(0.65, 1.2, collapseP);
                     player.rightArm.root.rotation.x = lerp(0.65, 1.1, collapseP);
                 } else {
-                    // FIRE_BURN
                     const startle = Math.sin(Math.min(1, t / 0.35) * Math.PI);
                     const drop = Math.max(0, Math.min(1, (t - 0.25) / 0.55));
                     state.playerZ += state.velocityZ * dt;
@@ -1616,8 +2558,34 @@
             }
 
             // =========================================================================
-            // 10. COLLISION DETECTION & WORLD SIMULATION
+            // 11. COLLISION DETECTION, DYNAMIC HAZARDS & WORLD SIMULATION
             // =========================================================================
+            function updateTierHUD(tier, index, playChime) {
+                const tierDisplay = document.getElementById('tier-display');
+                const tierIcon = document.getElementById('tier-icon');
+                const tierCard = document.getElementById('tier-card');
+
+                if (tierDisplay) {
+                    tierDisplay.textContent = tier.label;
+                    tierDisplay.className = `text-sm sm:text-lg font-extrabold leading-tight tracking-wide ${tier.textClass}`;
+                }
+                if (tierIcon) {
+                    tierIcon.textContent = tier.icon;
+                }
+                if (tierCard) {
+                    tierCard.className = `glass-panel px-3.5 py-2 rounded-2xl flex items-center gap-2.5 transition-colors duration-300 ${tier.borderClass}`;
+                }
+
+                scene.background.setHex(tier.fogColor);
+                scene.fog.color.setHex(tier.fogColor);
+                scene.fog.density = tier.fogDensity;
+
+                if (playChime && index > 0) {
+                    sfx.playTierUp();
+                    spawnParticles(state.playerX, state.playerY + 1.2, state.playerZ, 0xfbbf24, 16, 0.9, 2.4);
+                }
+            }
+
             function triggerGameOver(reason, failType) {
                 if (state.phase === 'FAILING' || state.phase === 'GAMEOVER') return;
 
@@ -1643,6 +2611,13 @@
                     sfx.playFireBurn();
                     spawnParticles(state.playerX, state.playerY + 1.0, state.playerZ, 0xff5500, 22, 1.3, 3.5);
                     flash.style.background = 'radial-gradient(circle, rgba(255,140,0,0.25) 0%, rgba(220,38,38,0.75) 100%)';
+                } else if (failType === 'BLADE_SLICE') {
+                    state.cameraShake = 0.85;
+                    state.velocityY = 6.5;
+                    state.velocityZ = state.speed * 0.36;
+                    sfx.playBladeSlice();
+                    spawnParticles(state.playerX, state.playerY + 1.0, state.playerZ, 0xef4444, 24, 1.25, 3.4);
+                    flash.style.background = 'radial-gradient(circle, rgba(239,68,68,0.28) 0%, rgba(153,27,27,0.8) 100%)';
                 } else if (failType === 'HIGH_IMPACT') {
                     state.cameraShake = 0.8;
                     state.velocityZ = state.speed * 0.4;
@@ -1687,18 +2662,25 @@
             }
 
             function updateWorld(dt, elapsedTime) {
-                state.speed = Math.min(CONFIG.MAX_SPEED, state.speed + CONFIG.SPEED_INCREMENT * dt);
+                const modeCfg = getModeConfig();
+                state.speed = Math.min(modeCfg.maxSpeed, state.speed + modeCfg.speedInc * dt);
                 const moveDelta = state.speed * dt;
                 state.distance += moveDelta;
-                state.score += moveDelta * 1.5;
+                state.score += moveDelta * 1.75;
 
-                const speedProgress = (state.speed - CONFIG.BASE_SPEED) / (CONFIG.MAX_SPEED - CONFIG.BASE_SPEED);
-                camera.fov = lerp(camera.fov, 62 + speedProgress * 13, 2 * dt);
+                const { tier, index } = getCurrentTier();
+                if (index !== state.tierIndex) {
+                    state.tierIndex = index;
+                    updateTierHUD(tier, index, true);
+                }
+
+                const speedProgress = Math.max(0, (state.speed - CONFIG.BASE_SPEED) / (CONFIG.MAX_SPEED - CONFIG.BASE_SPEED));
+                camera.fov = lerp(camera.fov, 62 + speedProgress * 15, 2 * dt);
                 camera.updateProjectionMatrix();
-                document.getElementById('speed-overlay').style.opacity = Math.max(0, (speedProgress - 0.25) * 1.2).toFixed(2);
+                document.getElementById('speed-overlay').style.opacity = Math.max(0, (speedProgress - 0.2) * 1.15).toFixed(2);
 
-                const playerMinX = state.playerX - 0.32;
-                const playerMaxX = state.playerX + 0.32;
+                const playerMinX = state.playerX - 0.30;
+                const playerMaxX = state.playerX + 0.30;
                 const playerMinY = state.playerY;
                 const playerMaxY = state.playerY + (state.isSliding ? 0.85 : 1.85);
 
@@ -1730,32 +2712,179 @@
                             coin.collected = true;
                             coin.mesh.visible = false;
                             state.coins += 1;
-                            state.score += 25;
+                            state.score += 35;
                             sfx.playCoin();
                             spawnParticles(worldX, worldY, worldZ, 0xffd700, 9, 0.8, 2.0);
                         }
                     }
 
+                    if (seg.tileTraps) {
+                        for (const tile of seg.tileTraps) {
+                            const tileWorldZ = seg.z + tile.mesh.position.z;
+                            const distZ = Math.abs(tileWorldZ);
+                            const distX = Math.abs(state.playerX - tile.laneX);
+
+                            if (!tile.triggered && distZ < 7.5 && distX < 1.35) {
+                                tile.triggered = true;
+                                tile.shakeTimer = 0.24;
+                                sfx.playTileCrumble();
+                                spawnParticles(tile.laneX, 0.05, tileWorldZ, 0x7c2d12, 8, 0.6, 1.5);
+                            }
+
+                            if (tile.triggered && !tile.collapsed) {
+                                if (tile.shakeTimer > 0) {
+                                    tile.shakeTimer -= dt;
+                                    tile.slab.position.x = (Math.random() - 0.5) * 0.14;
+                                    tile.slab.rotation.z = (Math.random() - 0.5) * 0.06;
+                                } else {
+                                    tile.collapsed = true;
+                                    tile.slab.position.x = 0;
+                                    tile.slab.rotation.z = 0;
+                                    spawnParticles(tile.laneX, -0.1, tileWorldZ, 0x57534e, 12, 0.8, 2.2);
+                                }
+                            }
+
+                            if (tile.collapsed) {
+                                tile.fallVelocity += 24 * dt;
+                                tile.dropY -= tile.fallVelocity * dt;
+                                tile.slab.position.y = -0.16 + tile.dropY;
+
+                                if (
+                                    distZ < tile.length * 0.52 &&
+                                    distX < tile.width * 0.5 &&
+                                    state.playerY <= 0.08
+                                ) {
+                                    triggerGameOver('Anda terperosok ke lantai kuil yang runtuh!', 'CHASM');
+                                    return;
+                                }
+                            }
+                        }
+                    }
+
                     for (const obs of seg.obstacles) {
-                        if (obs.flames) {
-                            for (const f of obs.flames) {
-                                const flicker = 0.85 + Math.sin(elapsedTime * 18 + f.phase) * 0.2;
-                                f.mesh.scale.set(1, flicker, 1);
+                        if (obs.type === 'JUMP_OVER' && obs.flames) {
+                            for (const fl of obs.flames) {
+                                fl.mesh.scale.y = 0.86 + Math.sin(elapsedTime * 20 + fl.phase) * 0.22;
                             }
                         }
 
-                        const obsWorldZ = seg.z + obs.mesh.position.z;
-                        if (Math.abs(obsWorldZ) < 0.62) {
+                        if (obs.type === 'MOVING_ROLLER') {
+                            const travel = CONFIG.LANE_WIDTH * 1.15;
+                            const newX = Math.sin(elapsedTime * obs.patrolFreq + obs.phase) * travel;
+                            obs.laneX = newX;
+                            obs.rollerPivot.position.x = newX;
+                            obs.rollerPivot.rotation.x -= 11.5 * dt;
+
+                            if (obs.isDual && obs.secondRollerPivot) {
+                                const secondX = -newX;
+                                obs.secondLaneX = secondX;
+                                obs.secondRollerPivot.position.x = secondX;
+                                obs.secondRollerPivot.rotation.x -= 11.5 * dt;
+                            }
+                        }
+
+                        if (obs.type === 'PENDULUM_BLADE') {
+                            const angle = Math.sin(elapsedTime * obs.swingFreq + obs.phase) * obs.maxAngle;
+                            obs.pivot.rotation.z = angle;
+                            const bladeCenterX = Math.sin(angle) * obs.armLength;
+                            const bladeCenterY = obs.pivotY - Math.cos(angle) * obs.armLength;
+                            obs.laneX = bladeCenterX;
+                            obs.minY = bladeCenterY - 0.45;
+                            obs.maxY = bladeCenterY + 0.55;
+
+                            if (obs.isDouble && obs.secondPivot) {
+                                const angle2 = -angle;
+                                obs.secondPivot.rotation.z = angle2;
+                                obs.secondLaneX = Math.sin(angle2) * obs.armLength;
+                                const blade2Y = obs.pivotY - Math.cos(angle2) * obs.armLength;
+                                obs.secondMinY = blade2Y - 0.45;
+                                obs.secondMaxY = blade2Y + 0.55;
+                            }
+                        }
+
+                        if (obs.type === 'POPUP_SPIKES') {
+                            const spikeWorldZ = seg.z + obs.mesh.position.z;
+                            if (!obs.triggered && spikeWorldZ > -13.5 && spikeWorldZ < 2.0) {
+                                obs.triggered = true;
+                                sfx.playSpikePop();
+                                spawnParticles(obs.laneX, 0.15, spikeWorldZ, 0xd1d5db, 7, 0.5, 1.4);
+                            }
+                            if (obs.triggered && obs.popProgress < 1) {
+                                obs.popProgress = Math.min(1, obs.popProgress + dt * 13.5);
+                                const easePop = 1 - Math.pow(1 - obs.popProgress, 3);
+                                obs.spikeCluster.position.y = lerp(-0.95, 0.08, easePop);
+                                obs.maxY = lerp(0.1, 1.24, easePop);
+                            }
+                        }
+
+                        if (obs.type === 'DART_FIRE_JET') {
+                            const jetWorldZ = seg.z + obs.mesh.position.z;
+                            if (!obs.soundPlayed && jetWorldZ > -22 && jetWorldZ < 2) {
+                                obs.soundPlayed = true;
+                                sfx.playDartJet();
+                            }
+                            const pulse = 0.82 + Math.sin(elapsedTime * 28 + jetWorldZ) * 0.28;
+                            obs.jetBeam.scale.set(pulse, 1, pulse);
+                            for (const dart of obs.darts) {
+                                dart.position.x += obs.dartSpeed * dt;
+                                if (dart.position.x > obs.halfSpan) {
+                                    dart.position.x = -obs.halfSpan;
+                                }
+                            }
+                        }
+
+                        if (obs.type === 'CHARGING_BOULDER') {
+                            const bWorldZ = seg.z + obs.mesh.position.z + obs.localZ;
+                            if (bWorldZ > -48 && bWorldZ < 6) {
+                                if (!obs.rumbled) {
+                                    obs.rumbled = true;
+                                    sfx.playBoulderRumble();
+                                }
+                                obs.localZ += obs.chargeSpeed * dt;
+                                obs.boulderMesh.position.z = obs.localZ;
+                                obs.boulderMesh.rotation.x += 9.0 * dt;
+                                const flicker = 0.85 + Math.sin(elapsedTime * 22 + obs.laneX) * 0.25;
+                                obs.flameAura.scale.set(1, flicker, 1);
+                            }
+                        }
+
+                        const obsZOffset = obs.type === 'CHARGING_BOULDER' ? obs.localZ : 0;
+                        const obsWorldZ = seg.z + obs.mesh.position.z + obsZOffset;
+                        const zHitRadius = obs.type === 'CHARGING_BOULDER' ? 0.85 : 0.62;
+
+                        if (Math.abs(obsWorldZ) < zHitRadius) {
                             const obsMinX = obs.laneX - obs.width * 0.5;
                             const obsMaxX = obs.laneX + obs.width * 0.5;
                             const overlapX = playerMaxX > obsMinX && playerMinX < obsMaxX;
                             const overlapY = playerMaxY > obs.minY && playerMinY < obs.maxY;
 
-                            if (overlapX && overlapY) {
+                            let hitSecond = false;
+                            if (obs.type === 'MOVING_ROLLER' && obs.isDual) {
+                                const sMinX = obs.secondLaneX - obs.width * 0.5;
+                                const sMaxX = obs.secondLaneX + obs.width * 0.5;
+                                hitSecond = (playerMaxX > sMinX && playerMinX < sMaxX) && overlapY;
+                            } else if (obs.type === 'PENDULUM_BLADE' && obs.isDouble) {
+                                const sMinX = obs.secondLaneX - obs.width * 0.5;
+                                const sMaxX = obs.secondLaneX + obs.width * 0.5;
+                                hitSecond = (playerMaxX > sMinX && playerMinX < sMaxX) &&
+                                    (playerMaxY > obs.secondMinY && playerMinY < obs.secondMaxY);
+                            }
+
+                            if ((overlapX && overlapY) || hitSecond) {
                                 if (obs.type === 'JUMP_OVER') {
                                     triggerGameOver('Anda terkena jebakan api kuil!', 'FIRE_BURN');
                                 } else if (obs.type === 'SLIDE_UNDER') {
                                     triggerGameOver('Anda menabrak balok kayu melintang!', 'LOW_TRIP');
+                                } else if (obs.type === 'MOVING_ROLLER') {
+                                    triggerGameOver('Anda tergilas gergaji batu berduri!', 'BLADE_SLICE');
+                                } else if (obs.type === 'PENDULUM_BLADE') {
+                                    triggerGameOver('Anda tertebas ayunan bilah pendulum!', 'BLADE_SLICE');
+                                } else if (obs.type === 'POPUP_SPIKES') {
+                                    triggerGameOver('Anda tertusuk paku besi lantai kuil!', 'BLADE_SLICE');
+                                } else if (obs.type === 'DART_FIRE_JET') {
+                                    triggerGameOver('Anda tersambar semburan panah api kuil!', 'FIRE_BURN');
+                                } else if (obs.type === 'CHARGING_BOULDER') {
+                                    triggerGameOver('Anda terlindas batu api raksasa!', 'HIGH_IMPACT');
                                 } else {
                                     triggerGameOver('Anda menabrak pilar batu kuno!', 'HIGH_IMPACT');
                                 }
@@ -1765,8 +2894,17 @@
                     }
 
                     if (seg.hasGap && Math.abs(seg.z) < 2.25 && state.playerY <= 0.08) {
-                        triggerGameOver('Anda terjatuh ke dalam jurang kuil!', 'CHASM');
-                        return;
+                        if (seg.isPartialBridge) {
+                            const bridgeCenterX = seg.bridgeLane * CONFIG.LANE_WIDTH;
+                            const onBridge = Math.abs(state.playerX - bridgeCenterX) < CONFIG.LANE_WIDTH * 0.48;
+                            if (!onBridge) {
+                                triggerGameOver('Anda tergelincir dari jembatan batu sempit!', 'CHASM');
+                                return;
+                            }
+                        } else {
+                            triggerGameOver('Anda terjatuh ke dalam jurang kuil!', 'CHASM');
+                            return;
+                        }
                     }
 
                     if (seg.z > CONFIG.SEGMENT_LENGTH * 1.4) {
@@ -1783,8 +2921,65 @@
             }
 
             // =========================================================================
-            // 11. SCREEN / STATE TRANSITIONS & BUTTON WIRING
+            // 12. SCREEN / STATE TRANSITIONS & BUTTON WIRING
             // =========================================================================
+            function selectDifficultyMode(mode) {
+                state.selectedMode = mode;
+                const btnEasy = document.getElementById('mode-easy');
+                const btnMedium = document.getElementById('mode-medium');
+                const btnHardcore = document.getElementById('mode-hardcore');
+                const btnNightmare = document.getElementById('mode-nightmare');
+                const btnApocalypse = document.getElementById('mode-apocalypse');
+
+                btnEasy.className = 'py-2 px-2 rounded-2xl font-extrabold text-xs border border-emerald-500/40 bg-black/40 text-emerald-300/80 hover:bg-emerald-950/40 transition-all';
+                btnMedium.className = 'py-2 px-2 rounded-2xl font-extrabold text-xs border border-sky-500/40 bg-black/40 text-sky-300/80 hover:bg-sky-950/40 transition-all';
+                btnHardcore.className = 'py-2 px-2 rounded-2xl font-extrabold text-xs border border-amber-500/30 bg-black/40 text-amber-300/80 hover:bg-amber-950/30 transition-all';
+                btnNightmare.className = 'py-2 px-2 rounded-2xl font-extrabold text-xs border border-red-500/40 bg-black/40 text-red-300/80 hover:bg-red-950/40 transition-all';
+                btnApocalypse.className = 'col-span-2 sm:col-span-1 py-2 px-2 rounded-2xl font-extrabold text-xs border border-fuchsia-500/40 bg-black/40 text-fuchsia-300/80 hover:bg-fuchsia-950/40 transition-all';
+
+                if (mode === 'EASY') {
+                    btnEasy.className = 'py-2 px-2 rounded-2xl font-extrabold text-xs border-2 border-emerald-400 bg-emerald-600/30 text-emerald-100 shadow-lg shadow-emerald-950/50 transition-all';
+                } else if (mode === 'MEDIUM') {
+                    btnMedium.className = 'py-2 px-2 rounded-2xl font-extrabold text-xs border-2 border-sky-400 bg-sky-600/30 text-sky-100 shadow-lg shadow-sky-950/50 transition-all';
+                } else if (mode === 'NIGHTMARE') {
+                    btnNightmare.className = 'py-2 px-2 rounded-2xl font-extrabold text-xs border-2 border-red-400 bg-red-600/35 text-red-100 shadow-lg shadow-red-950/50 transition-all';
+                } else if (mode === 'APOCALYPSE') {
+                    btnApocalypse.className = 'col-span-2 sm:col-span-1 py-2 px-2 rounded-2xl font-extrabold text-xs border-2 border-fuchsia-400 bg-fuchsia-600/35 text-fuchsia-100 shadow-lg shadow-fuchsia-950/50 transition-all';
+                } else {
+                    btnHardcore.className = 'py-2 px-2 rounded-2xl font-extrabold text-xs border-2 border-amber-400 bg-amber-500/25 text-amber-200 transition-all';
+                }
+            }
+
+            document.getElementById('mode-easy').addEventListener('click', () => {
+                sfx.init();
+                sfx.playUiClick();
+                selectDifficultyMode('EASY');
+            });
+
+            document.getElementById('mode-medium').addEventListener('click', () => {
+                sfx.init();
+                sfx.playUiClick();
+                selectDifficultyMode('MEDIUM');
+            });
+
+            document.getElementById('mode-hardcore').addEventListener('click', () => {
+                sfx.init();
+                sfx.playUiClick();
+                selectDifficultyMode('HARDCORE');
+            });
+
+            document.getElementById('mode-nightmare').addEventListener('click', () => {
+                sfx.init();
+                sfx.playUiClick();
+                selectDifficultyMode('NIGHTMARE');
+            });
+
+            document.getElementById('mode-apocalypse').addEventListener('click', () => {
+                sfx.init();
+                sfx.playUiClick();
+                selectDifficultyMode('APOCALYPSE');
+            });
+
             function updateMenuStats() {
                 document.getElementById('menu-highscore').textContent = state.highScore.toLocaleString('id-ID');
                 document.getElementById('menu-totalcoins').textContent = state.totalCoins.toLocaleString('id-ID');
@@ -1795,11 +2990,14 @@
                 sfx.init();
                 sfx.playUiClick();
 
+                const modeCfg = getModeConfig();
                 state.phase = 'PLAYING';
                 state.score = 0;
                 state.coins = 0;
                 state.distance = 0;
-                state.speed = CONFIG.BASE_SPEED;
+                state.speed = modeCfg.startSpeed;
+                const initialTier = getCurrentTier();
+                state.tierIndex = initialTier.index;
                 state.currentLane = 0;
                 state.targetX = 0;
                 state.playerX = 0;
@@ -1817,6 +3015,7 @@
 
                 resetLimbRotations();
                 player.groundShadow.material.opacity = 0.48;
+                updateTierHUD(initialTier.tier, initialTier.index, false);
                 document.getElementById('fail-vignette').style.opacity = '0';
                 document.getElementById('score-display').textContent = '0';
                 document.getElementById('coin-display').textContent = '0';
@@ -1855,6 +3054,9 @@
                 state.targetX = 0;
                 state.isSliding = false;
                 state.isGrounded = true;
+                state.distance = 0;
+                state.tierIndex = 0;
+                updateTierHUD(DIFFICULTY_TIERS[0], 0, false);
                 resetLimbRotations();
                 player.root.position.set(0, 0, 0);
                 player.groundShadow.position.set(0, 0.03, 0);
@@ -1882,7 +3084,7 @@
             document.getElementById('btn-menu-sound').addEventListener('click', () => sfx.toggle());
 
             // =========================================================================
-            // 12. RESIZE HANDLER & MAIN ANIMATION LOOP
+            // 13. RESIZE HANDLER & MAIN ANIMATION LOOP
             // =========================================================================
             window.addEventListener('resize', () => {
                 camera.aspect = window.innerWidth / window.innerHeight;
@@ -1930,6 +3132,10 @@
                     shakeX = (Math.random() - 0.5) * state.cameraShake;
                     shakeY = (Math.random() - 0.5) * state.cameraShake;
                     state.cameraShake = Math.max(0, state.cameraShake - dt * 2.0);
+                } else if (state.phase === 'PLAYING' && state.tierIndex >= 2) {
+                    const tremor = (state.tierIndex - 1) * 0.018;
+                    shakeX = (Math.random() - 0.5) * tremor;
+                    shakeY = (Math.random() - 0.5) * tremor;
                 }
 
                 let targetCamX = state.playerX * 0.52 + shakeX;
